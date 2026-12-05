@@ -15,5 +15,7 @@
     "USB and UART": "USB 및 UART",
     "USB": "USB",
     "UART": "UART",
-    "The game's data goes right after the program, so either can grow while both fit the flash. With USB serial, Flash can restart a running game to flash it. A clock of 0 keeps the chip's own.": "게임 데이터는 프로그램 바로 뒤에 들어가므로, 둘 다 플래시에 들어가는 한 어느 쪽이든 커질 수 있습니다. USB 시리얼이 있으면 플래시할 때 실행 중인 게임을 다시 시작해 플래시할 수 있습니다. 클럭이 0이면 칩의 기본값을 씁니다."
+    "The game's data goes right after the program, so either can grow while both fit the flash. With USB serial, Flash can restart a running game to flash it. A clock of 0 keeps the chip's own.": "게임 데이터는 프로그램 바로 뒤에 들어가므로, 둘 다 플래시에 들어가는 한 어느 쪽이든 커질 수 있습니다. USB 시리얼이 있으면 플래시할 때 실행 중인 게임을 다시 시작해 플래시할 수 있습니다. 클럭이 0이면 칩의 기본값을 씁니다.",
+    "Game Data At (KB)": "게임 데이터 위치 (KB)",
+    "The program goes below Game Data At and the game's data from there to the end of the flash; both are rounded to 4 KB. With USB serial, Flash can restart a running game to flash it. A clock of 0 keeps the chip's own.": "프로그램은 '게임 데이터 위치' 앞에, 게임 데이터는 그 위치부터 플래시 끝까지 들어갑니다. 둘 다 4 KB 단위로 맞춥니다. USB 시리얼이 있으면 플래시할 때 실행 중인 게임을 다시 시작해 플래시할 수 있습니다. 클럭이 0이면 칩의 기본값을 씁니다."
 }

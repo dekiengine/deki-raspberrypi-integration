@@ -15,5 +15,7 @@
     "USB and UART": "USB 和 UART",
     "USB": "USB",
     "UART": "UART",
-    "The game's data goes right after the program, so either can grow while both fit the flash. With USB serial, Flash can restart a running game to flash it. A clock of 0 keeps the chip's own.": "游戏数据紧跟在程序之后，只要两者合起来放得进 Flash，任一方都可以变大。有 USB 串口时，烧录可以重启正在运行的游戏再烧录。时钟为 0 时使用芯片自己的时钟。"
+    "The game's data goes right after the program, so either can grow while both fit the flash. With USB serial, Flash can restart a running game to flash it. A clock of 0 keeps the chip's own.": "游戏数据紧跟在程序之后，只要两者合起来放得进 Flash，任一方都可以变大。有 USB 串口时，烧录可以重启正在运行的游戏再烧录。时钟为 0 时使用芯片自己的时钟。",
+    "Game Data At (KB)": "游戏数据起始位置 (KB)",
+    "The program goes below Game Data At and the game's data from there to the end of the flash; both are rounded to 4 KB. With USB serial, Flash can restart a running game to flash it. A clock of 0 keeps the chip's own.": "程序放在“游戏数据起始位置”之前，游戏数据从那里一直放到 Flash 末尾；两者都按 4 KB 取整。有 USB 串口时，烧录可以重启正在运行的游戏再烧录。时钟为 0 时使用芯片自己的时钟。"
 }

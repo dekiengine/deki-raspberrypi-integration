@@ -15,5 +15,7 @@
     "USB and UART": "USB と UART",
     "USB": "USB",
     "UART": "UART",
-    "The game's data goes right after the program, so either can grow while both fit the flash. With USB serial, Flash can restart a running game to flash it. A clock of 0 keeps the chip's own.": "ゲームのデータはプログラムのすぐ後ろに置かれるので、両方がフラッシュに収まる限りどちらも大きくできます。USB シリアルがあれば、書き込みのときに実行中のゲームを再起動して書き込めます。クロックが 0 ならチップの標準のままです。"
+    "The game's data goes right after the program, so either can grow while both fit the flash. With USB serial, Flash can restart a running game to flash it. A clock of 0 keeps the chip's own.": "ゲームのデータはプログラムのすぐ後ろに置かれるので、両方がフラッシュに収まる限りどちらも大きくできます。USB シリアルがあれば、書き込みのときに実行中のゲームを再起動して書き込めます。クロックが 0 ならチップの標準のままです。",
+    "Game Data At (KB)": "ゲームデータの位置 (KB)",
+    "The program goes below Game Data At and the game's data from there to the end of the flash; both are rounded to 4 KB. With USB serial, Flash can restart a running game to flash it. A clock of 0 keeps the chip's own.": "プログラムは「ゲームデータの位置」より前に、ゲームのデータはそこからフラッシュの終わりまでに置かれます。どちらも 4 KB 単位に丸められます。USB シリアルがあれば、書き込みのときに実行中のゲームを再起動して書き込めます。クロックが 0 ならチップの標準のままです。"
 }
