@@ -2,7 +2,7 @@
   "id": "deki-raspberrypi-integration",
   "displayName": "Raspberry Pi Integration",
   "description": "Build targets for Raspberry Pi boards: the Pico SDK for RP2040 and RP2350 (Pico, Pico 2 and boards built on them)",
-  "minEngine": "0.40.0",
+  "minEngine": "0.50.0",
   "buildDefine": "DEKI_PACKAGE_RASPBERRYPI",
   "requires": [
     "deki-i2c",
