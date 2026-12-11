@@ -42,7 +42,7 @@ spin_lock_t* Lock()
 }
 #endif
 
-bool StartWorker(void (*run)(void*), void* arg)
+bool StartWorker([[maybe_unused]] void (*run)(void*), [[maybe_unused]] void* arg)
 {
 #if defined(DEKI_PICO)
     Lock();
@@ -52,8 +52,6 @@ bool StartWorker(void (*run)(void*), void* arg)
     multicore_launch_core1(&Core1Main);
     return true;
 #else
-    (void)run;
-    (void)arg;
     return false;
 #endif
 }

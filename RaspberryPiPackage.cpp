@@ -95,7 +95,7 @@ static bool s_RaspberryPiRegistered = false;
 extern "C"
 {
     // Registers the package's components once. Returns how many there are.
-    DEKI_RASPBERRYPI_API int DekiRaspberryPiEnsureRegistered(void)
+    DEKI_RASPBERRYPI_API int DekiRaspberryPiEnsureRegistered()
     {
         if (s_RaspberryPiRegistered)
         {
@@ -106,12 +106,12 @@ extern "C"
         return ::DekiRaspberryPiGetAutoComponentCount();
     }
 
-    DEKI_PLUGIN_API const char* DekiPluginGetName(void)
+    DEKI_PLUGIN_API const char* DekiPluginGetName()
     {
         return "Deki Raspberry Pi Package";
     }
 
-    DEKI_PLUGIN_API const char* DekiPluginGetVersion(void)
+    DEKI_PLUGIN_API const char* DekiPluginGetVersion()
     {
 #ifdef DEKI_PACKAGE_VERSION
         return DEKI_PACKAGE_VERSION;
@@ -120,17 +120,17 @@ extern "C"
 #endif
     }
 
-    DEKI_PLUGIN_API int DekiPluginInit(void)
+    DEKI_PLUGIN_API int DekiPluginInit()
     {
         return 0;
     }
 
-    DEKI_PLUGIN_API void DekiPluginShutdown(void)
+    DEKI_PLUGIN_API void DekiPluginShutdown()
     {
         s_RaspberryPiRegistered = false;
     }
 
-    DEKI_PLUGIN_API int DekiPluginGetComponentCount(void)
+    DEKI_PLUGIN_API int DekiPluginGetComponentCount()
     {
         return ::DekiRaspberryPiGetAutoComponentCount();
     }
@@ -140,12 +140,12 @@ extern "C"
         return ::DekiRaspberryPiGetAutoComponentMeta(index);
     }
 
-    DEKI_PLUGIN_API void DekiPluginRegisterComponents(void)
+    DEKI_PLUGIN_API void DekiPluginRegisterComponents()
     {
         DekiRaspberryPiEnsureRegistered();
     }
 
-    DEKI_RASPBERRYPI_API const char* DekiRaspberryPiGetName(void)
+    DEKI_RASPBERRYPI_API const char* DekiRaspberryPiGetName()
     {
         return "Raspberry Pi";
     }

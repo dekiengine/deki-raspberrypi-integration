@@ -101,7 +101,7 @@ size_t PicoSPIDevice::GetMaxTransferBytes() const
     return m_Bus.GetMaxTransferBytes();
 }
 
-bool PicoSPIDevice::FinishInFlight(uint32_t timeoutMs)
+bool PicoSPIDevice::FinishInFlight([[maybe_unused]] uint32_t timeoutMs)
 {
     if (!m_InFlight)
     {
@@ -131,8 +131,6 @@ bool PicoSPIDevice::FinishInFlight(uint32_t timeoutMs)
         (void)spi_get_hw(spi)->dr;
     }
     spi_get_hw(spi)->icr = SPI_SSPICR_RORIC_BITS;
-#else
-    (void)timeoutMs;
 #endif
     m_InFlight = false;
     if (!m_InFlightKeepsCs)
@@ -402,7 +400,7 @@ DekiSpi::IDekiSPIDevice* PicoSPIBus::AddDevice(const DekiSpi::DeviceConfig& conf
     return m_Devices.back().get();
 }
 
-uint32_t PicoSPIBus::UseFor(const PicoSPIDevice* device, uint32_t clockHz, uint8_t mode)
+uint32_t PicoSPIBus::UseFor(const PicoSPIDevice* device, uint32_t clockHz, [[maybe_unused]] uint8_t mode)
 {
     if (device == m_CurrentDevice && clockHz == m_CurrentClockHz)
     {
@@ -418,7 +416,6 @@ uint32_t PicoSPIBus::UseFor(const PicoSPIDevice* device, uint32_t clockHz, uint8
     spi_set_format(spi, 8, cpol, cpha, SPI_MSB_FIRST);
     return actual;
 #else
-    (void)mode;
     return clockHz;
 #endif
 }

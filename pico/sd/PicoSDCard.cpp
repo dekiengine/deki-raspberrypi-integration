@@ -60,7 +60,7 @@ public:
 
     /// Sets up the pins and the port. A port another driver has started
     /// already (a display on the same bus) is joined, not reset.
-    void Begin(int pinSck, int pinMosi, int pinMiso)
+    void Begin([[maybe_unused]] int pinSck, [[maybe_unused]] int pinMosi, [[maybe_unused]] int pinMiso)
     {
 #if defined(DEKI_PICO)
         spi_inst_t* spi = Port();
@@ -79,10 +79,6 @@ public:
         gpio_init(static_cast<uint>(m_PinCs));
         gpio_put(static_cast<uint>(m_PinCs), true);
         gpio_set_dir(static_cast<uint>(m_PinCs), GPIO_OUT);
-#else
-        (void)pinSck;
-        (void)pinMosi;
-        (void)pinMiso;
 #endif
     }
 
@@ -117,7 +113,7 @@ public:
 #endif
     }
 
-    void Transfer(const uint8_t* tx, uint8_t* rx, size_t count) override
+    void Transfer([[maybe_unused]] const uint8_t* tx, uint8_t* rx, size_t count) override
     {
 #if defined(DEKI_PICO)
         spi_inst_t* spi = Port();
@@ -144,7 +140,6 @@ public:
             }
         }
 #else
-        (void)tx;
         if (rx != nullptr)
         {
             std::memset(rx, 0xFF, count);
@@ -283,9 +278,8 @@ void PicoSDCard::Shutdown()
     m_State = Deki::PackageState::Disabled;
 }
 
-void PicoSDCard::Update(float deltaTime)
+void PicoSDCard::Update([[maybe_unused]] float deltaTime)
 {
-    (void)deltaTime;
     if (m_PinCD < 0 || !m_Initialized)
     {
         return;

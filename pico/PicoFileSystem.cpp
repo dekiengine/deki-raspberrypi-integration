@@ -171,11 +171,9 @@ size_t PicoFileSystem::ReadFile(FileHandle handle, void* buffer, size_t size)
     return count;
 }
 
-size_t PicoFileSystem::WriteFile(FileHandle handle, const void* buffer, size_t size)
+size_t PicoFileSystem::WriteFile([[maybe_unused]] FileHandle handle, [[maybe_unused]] const void* buffer,
+                                 [[maybe_unused]] size_t size)
 {
-    (void)handle;
-    (void)buffer;
-    (void)size;
     return 0;
 }
 
@@ -222,12 +220,10 @@ bool PicoFileSystem::FileExists(const char* path)
     return Find(path, data, size);
 }
 
-bool PicoFileSystem::ConvertPath(const char* virtualPath, char* outBuffer, size_t bufferSize)
+bool PicoFileSystem::ConvertPath([[maybe_unused]] const char* virtualPath, [[maybe_unused]] char* outBuffer,
+                                 [[maybe_unused]] size_t bufferSize)
 {
     // A file of the game's data is bytes in flash, with no path of its own.
-    (void)virtualPath;
-    (void)outBuffer;
-    (void)bufferSize;
     return false;
 }
 

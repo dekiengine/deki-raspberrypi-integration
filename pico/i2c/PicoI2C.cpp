@@ -126,7 +126,7 @@ bool PicoI2C::Write(uint8_t addr, uint8_t reg, const uint8_t* src, size_t len)
     return WriteRaw(addr, bytes.Data(), len + 1);
 }
 
-bool PicoI2C::ReadRaw(uint8_t addr, uint8_t* dst, size_t len)
+bool PicoI2C::ReadRaw([[maybe_unused]] uint8_t addr, uint8_t* dst, size_t len)
 {
     if (m_State != Deki::PackageState::Initialized || !dst || len == 0)
     {
@@ -136,12 +136,11 @@ bool PicoI2C::ReadRaw(uint8_t addr, uint8_t* dst, size_t len)
     const int got = i2c_read_timeout_per_char_us(Block(m_Block), addr, dst, len, false, ByteTimeoutUs());
     return got == static_cast<int>(len);
 #else
-    (void)addr;
     return false;
 #endif
 }
 
-bool PicoI2C::WriteRaw(uint8_t addr, const uint8_t* tx, size_t len)
+bool PicoI2C::WriteRaw([[maybe_unused]] uint8_t addr, const uint8_t* tx, size_t len)
 {
     if (m_State != Deki::PackageState::Initialized || !tx || len == 0)
     {
@@ -151,12 +150,11 @@ bool PicoI2C::WriteRaw(uint8_t addr, const uint8_t* tx, size_t len)
     const int sent = i2c_write_timeout_per_char_us(Block(m_Block), addr, tx, len, false, ByteTimeoutUs());
     return sent == static_cast<int>(len);
 #else
-    (void)addr;
     return false;
 #endif
 }
 
-bool PicoI2C::WriteRead(uint8_t addr, const uint8_t* tx, size_t txLen, uint8_t* rx, size_t rxLen)
+bool PicoI2C::WriteRead([[maybe_unused]] uint8_t addr, const uint8_t* tx, size_t txLen, uint8_t* rx, size_t rxLen)
 {
     if (m_State != Deki::PackageState::Initialized || !tx || txLen == 0 || !rx || rxLen == 0)
     {
@@ -171,7 +169,6 @@ bool PicoI2C::WriteRead(uint8_t addr, const uint8_t* tx, size_t txLen, uint8_t* 
     }
     return i2c_read_timeout_per_char_us(block, addr, rx, rxLen, false, ByteTimeoutUs()) == static_cast<int>(rxLen);
 #else
-    (void)addr;
     return false;
 #endif
 }

@@ -19,9 +19,8 @@ volatile uint64_t s_LastEdgeUs[PicoGPIO::kMaxPins] = {};
 [[maybe_unused]] bool s_CallbackSet = false;
 
 #if defined(DEKI_PICO)
-void OnGpioInterrupt(uint gpio, uint32_t events)
+void OnGpioInterrupt(uint gpio, [[maybe_unused]] uint32_t events)
 {
-    (void)events;
     PicoGPIO::OnEdge(static_cast<int>(gpio));
 }
 
@@ -51,17 +50,14 @@ void PicoGPIO::OnEdge(int pin)
 #endif
 }
 
-void PicoGPIO::SetPull(int pin, DekiGpio::Pull pull)
+void PicoGPIO::SetPull([[maybe_unused]] int pin, [[maybe_unused]] DekiGpio::Pull pull)
 {
 #if defined(DEKI_PICO)
     gpio_set_pulls(static_cast<uint>(pin), pull == DekiGpio::Pull::Up, pull == DekiGpio::Pull::Down);
-#else
-    (void)pin;
-    (void)pull;
 #endif
 }
 
-bool PicoGPIO::SetOutput(int pin, bool high)
+bool PicoGPIO::SetOutput(int pin, [[maybe_unused]] bool high)
 {
     if (!IsPin(pin))
     {
@@ -72,8 +68,6 @@ bool PicoGPIO::SetOutput(int pin, bool high)
     // The level first, so the pin never shows the other one.
     gpio_put(static_cast<uint>(pin), high);
     gpio_set_dir(static_cast<uint>(pin), GPIO_OUT);
-#else
-    (void)high;
 #endif
     return true;
 }
@@ -92,7 +86,7 @@ bool PicoGPIO::SetInput(int pin, DekiGpio::Pull pull)
     return true;
 }
 
-bool PicoGPIO::Write(int pin, bool high)
+bool PicoGPIO::Write(int pin, [[maybe_unused]] bool high)
 {
     if (!IsPin(pin))
     {
@@ -100,23 +94,20 @@ bool PicoGPIO::Write(int pin, bool high)
     }
 #if defined(DEKI_PICO)
     gpio_put(static_cast<uint>(pin), high);
-#else
-    (void)high;
 #endif
     return true;
 }
 
-bool PicoGPIO::Read(int pin)
+bool PicoGPIO::Read([[maybe_unused]] int pin)
 {
 #if defined(DEKI_PICO)
     return IsPin(pin) && gpio_get(static_cast<uint>(pin));
 #else
-    (void)pin;
     return false;
 #endif
 }
 
-bool PicoGPIO::CountEdges(int pin, DekiGpio::Edge edge, DekiGpio::Pull pull)
+bool PicoGPIO::CountEdges(int pin, [[maybe_unused]] DekiGpio::Edge edge, DekiGpio::Pull pull)
 {
     if (!SetInput(pin, pull))
     {
@@ -135,8 +126,6 @@ bool PicoGPIO::CountEdges(int pin, DekiGpio::Edge edge, DekiGpio::Pull pull)
     {
         gpio_set_irq_enabled(static_cast<uint>(pin), EventsFor(edge), true);
     }
-#else
-    (void)edge;
 #endif
     return true;
 }
@@ -172,7 +161,7 @@ void PicoGPIO::StopCounting(int pin)
     s_Edges[pin] = 0;
 }
 
-bool PicoGPIO::WaitForEdge(int pin, uint32_t timeoutMs)
+bool PicoGPIO::WaitForEdge(int pin, [[maybe_unused]] uint32_t timeoutMs)
 {
     if (!IsPin(pin))
     {
@@ -191,12 +180,11 @@ bool PicoGPIO::WaitForEdge(int pin, uint32_t timeoutMs)
     }
     return true;
 #else
-    (void)timeoutMs;
     return false;
 #endif
 }
 
-bool PicoGPIO::TimeSinceEdge(int pin, uint32_t& microseconds)
+bool PicoGPIO::TimeSinceEdge(int pin, [[maybe_unused]] uint32_t& microseconds)
 {
     if (!IsPin(pin) || s_LastEdgeUs[pin] == 0)
     {
@@ -207,7 +195,6 @@ bool PicoGPIO::TimeSinceEdge(int pin, uint32_t& microseconds)
     microseconds = since > UINT32_MAX ? UINT32_MAX : static_cast<uint32_t>(since);
     return true;
 #else
-    (void)microseconds;
     return false;
 #endif
 }

@@ -37,10 +37,9 @@ bool PicoMemoryProvider::Serves(Deki::Memory::Region region) const
     return region == Deki::Memory::Internal;
 }
 
-void* PicoMemoryProvider::Allocate(Deki::Memory::Region region, size_t bytes, bool needsDma)
+void* PicoMemoryProvider::Allocate(Deki::Memory::Region region, size_t bytes, [[maybe_unused]] bool needsDma)
 {
     // All of SRAM is in reach of DMA, so needsDma changes nothing.
-    (void)needsDma;
     if (region != Deki::Memory::Internal)
     {
         return nullptr;
@@ -57,10 +56,9 @@ void* PicoMemoryProvider::Allocate(Deki::Memory::Region region, size_t bytes, bo
     return ptr;
 }
 
-void PicoMemoryProvider::Free(Deki::Memory::Region region, void* ptr)
+void PicoMemoryProvider::Free([[maybe_unused]] Deki::Memory::Region region, void* ptr)
 {
     // memalign's blocks go back with free, like malloc's.
-    (void)region;
     std::free(ptr);
 }
 
