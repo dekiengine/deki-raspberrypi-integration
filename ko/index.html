@@ -48,7 +48,7 @@ window.addEventListener('load', function () {
 <body>
 <div class="deki-bar">
   <a class="deki-brand" href="https://dekiengine.com/ko/" aria-label="Deki">
-    <!-- The Deki icon and wordmark, as on the site (hugo-dekiengine/layouts/partials/deki-logo.html),
+    <!-- The Deki icon and wordmark, as on the site (deki-web/layouts/partials/deki-logo.html),
          from deki-brand's icon/deki-icon.svg and logo/deki-wordmark-on-dark.svg. It stays still:
          every link here loads a whole page. -->
     <svg class="deki-icon" aria-hidden="true" focusable="false" viewBox="6 4 94 94"><g><path d="M20 16 L44 34 L68 34 L92 16 L92 94 L20 94 Z M14 10 L38 28 L44 34 L20 16 Z M38 28 L62 28 L68 34 L44 34 Z M62 28 L86 10 L92 16 L68 34 Z M92 16 L92 94 L86 88 L86 10 Z M92 94 L20 94 L14 88 L86 88 Z M14 88 L14 10 L20 16 L20 94 Z" fill="#2B85C4" stroke="#2B85C4" stroke-width="6" stroke-linejoin="round"/><path d="M14 10 L38 28 H62 L86 10 V88 H14 Z" fill="#3BC3FF" stroke="#3BC3FF" stroke-width="6" stroke-linejoin="round"/><path d="M26 40 H74 Q78 40 78 44 V72 Q78 76 74 76 H26 Q22 76 22 72 V44 Q22 40 26 40 Z" fill="#0A0B0D"/><path d="M34 48 h8 v16 h-8 Z M58 48 h8 v16 h-8 Z" fill="#3BC3FF" fill-rule="evenodd"/></g></svg>
@@ -84,7 +84,7 @@ window.addEventListener('load', function () {
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">deki-raspberrypi-integration<span id="projectnumber">&#160;0.50.1</span>
+   <div id="projectname">deki-raspberrypi-integration<span id="projectnumber">&#160;0.60.0</span>
    </div>
    <div id="projectbrief">Deki 패키지 레퍼런스</div>
   </td>
@@ -138,8 +138,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('index.html',''
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="mainpage"></a></p>
-<p>Build targets for Raspberry Pi boards: the Pico SDK for RP2040 and RP2350 (Pico, Pico 2 and boards built on them)</p>
-<p>저장소: <a href="https://github.com/dekiengine/deki-raspberrypi-integration">github.com/dekiengine/deki-raspberrypi-integration</a> · 최신 릴리스: 0.50.0 · 엔진 0.50.0 이상 필요 · 의존: <a href="https://dekiengine.github.io/deki-i2c/ko/">deki-i2c</a>, <a href="https://dekiengine.github.io/deki-spi/ko/">deki-spi</a>, <a href="https://dekiengine.github.io/deki-gpio/ko/">deki-gpio</a>, <a href="https://dekiengine.github.io/deki-sdcard/ko/">deki-sdcard</a></p>
+<p>Raspberry Pi 보드를 빌드 대상으로 제공합니다. RP2040과 RP2350용 Pico SDK입니다. Build는 게임과 데이터가 담긴 .uf2 하나를 만들고, Flash는 USB로 보드에 넣습니다.</p>
+<p>저장소: <a href="https://github.com/dekiengine/deki-raspberrypi-integration">github.com/dekiengine/deki-raspberrypi-integration</a> · 최신 릴리스: 0.60.0 · 엔진 0.50.0 이상 필요 · 의존: <a href="https://dekiengine.github.io/deki-i2c/ko/">deki-i2c</a>, <a href="https://dekiengine.github.io/deki-spi/ko/">deki-spi</a>, <a href="https://dekiengine.github.io/deki-gpio/ko/">deki-gpio</a>, <a href="https://dekiengine.github.io/deki-sdcard/ko/">deki-sdcard</a></p>
 <p><span class="tt">DekiEditor --packages-add deki-raspberrypi-integration &lt;project&gt;</span> 또는 패키지 관리자로 설치합니다. 엔진 자체의 컴포넌트와 C++ API는 <a href="https://dekiengine.github.io/docs/ko/">Deki 문서</a>에 있습니다.</p>
 <p>에디터에는 <b>Raspberry Pi Integration</b>(으)로 표시됩니다.</p>
 <h1 class="doxsection"><a class="anchor" id="feature-flags"></a>
@@ -156,8 +156,15 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('index.html',''
 변경 내역</h1>
 <p>변경 내역은 영어로 되어 있습니다.</p>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md0"></a>
-0.50.0</h2>
+0.60.0</h2>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md1"></a>
+Changed</h2>
+<ul>
+<li>Code moved off C idioms, with no change in behaviour: <span class="tt">[[maybe_unused]]</span> in place of <span class="tt">(void)x</span>, <span class="tt">()</span> in place of <span class="tt">(void)</span> in parameter lists.</li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
+0.50.0</h2>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
 Added</h2>
 <ul>
 <li><b><span class="tt">PicoPwmAudio</span></b>: sound on two PWM pins. A game that makes its own samples gives a function that fills a buffer with them; it is called from the PWM's interrupt, which is also the sample clock. Not deki-audio, which does not run on a Pico yet.</li>
@@ -167,7 +174,7 @@ Added</h2>
 </ul>
 <p>이전 릴리스: <a href="https://github.com/dekiengine/deki-raspberrypi-integration/blob/master/CHANGELOG.md">CHANGELOG.md</a></p>
 <hr  />
-<p>패키지의 리플렉션 데이터에서 생성했습니다(엔진 0.50.1). 속성 이름은 씬 파일에서 쓰는 키입니다. 이름을 바꿔도 별칭이 유지됩니다(<a href="https://github.com/dekiengine/deki-editor/blob/master/COMPATIBILITY.md">호환성</a>). </p>
+<p>패키지의 리플렉션 데이터에서 생성했습니다(엔진 0.60.0). 속성 이름은 씬 파일에서 쓰는 키입니다. 이름을 바꿔도 별칭이 유지됩니다(<a href="https://github.com/dekiengine/deki-editor/blob/master/COMPATIBILITY.md">호환성</a>). </p>
 </div></div><!-- PageDoc -->
 <a href="doxygen_crawl.html"></a>
 </div><!-- contents -->

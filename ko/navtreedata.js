@@ -27,8 +27,10 @@ var NAVTREE =
   [ "deki-raspberrypi-integration", "index.html", [
     [ "기능 플래그", "index.html#feature-flags", null ],
     [ "변경 내역", "index.html#changelog", [
-      [ "0.50.0", "index.html#autotoc_md0", null ],
-      [ "Added", "index.html#autotoc_md1", null ]
+      [ "0.60.0", "index.html#autotoc_md0", null ],
+      [ "Changed", "index.html#autotoc_md1", null ],
+      [ "0.50.0", "index.html#autotoc_md2", null ],
+      [ "Added", "index.html#autotoc_md3", null ]
     ] ]
   ] ]
 ];
