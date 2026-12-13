@@ -3,7 +3,7 @@
 Notable changes to `deki-raspberrypi-integration`. Engine and editor changes are in the
 [engine changelog](https://github.com/dekiengine/deki-engine/blob/master/CHANGELOG.md).
 
-## Unreleased
+## 0.60.0
 
 ### Changed
 - Code moved off C idioms, with no change in behaviour: `[[maybe_unused]]` in
