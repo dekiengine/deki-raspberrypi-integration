@@ -127,6 +127,8 @@ public:
         return TrMark("Build for Raspberry Pi RP2040 and RP2350 boards with the Pico SDK, and flash them over USB");
     }
     std::string GetFrameworkId() const override { return "pico"; }
+    // The deepest seen: the Pico SDK's own sources, under build/CMakeFiles/DekiGame.dir/...
+    size_t LongestBuildPath(const std::string& projectPath) const override { return projectPath.size() + 220; }
     std::vector<std::pair<std::string, std::string>> DescribePlatform(const PlatformConfig& config) const override;
     std::vector<std::string> ValidatePlatform(const PlatformConfig& config) const override;
     // The chip, board, flash layout and serial output, in the platform editor.
